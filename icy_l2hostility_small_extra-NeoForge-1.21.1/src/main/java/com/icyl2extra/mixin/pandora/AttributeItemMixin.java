@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import top.theillusivec4.curios.api.SlotContext;
 
+/** 依据宝珠 CUSTOM_DATA 等级缩放 CurseOfPandora 属性宝珠的数值（佩戴属性与 tooltip 同走此方法）。 */
 @Mixin(value = AttributeItem.class, remap = false)
 public abstract class AttributeItemMixin {
 

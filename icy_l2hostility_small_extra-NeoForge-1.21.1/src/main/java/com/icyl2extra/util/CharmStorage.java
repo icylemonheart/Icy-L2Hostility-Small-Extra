@@ -16,16 +16,22 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * 抢夺宝珠物品记录读写。数据存于 CUSTOM_DATA 组件：Stored(ListTag) + Select(int)。
+ * 条目为完整 ItemStack 序列化（区分药水等组件），数量随序列化为 int，无 byte 溢出。
+ */
 public class CharmStorage {
 
     public static final String KEY_STORED = "Stored";
     public static final String KEY_SELECT = "Select";
 
+    /** Curios 栏中第一个抢夺宝珠（槽位引用，改后需 commitEquipped 同步） */
     public static ItemStack findEquippedCharm(LivingEntity entity) {
         List<ItemStack> all = findEquippedCharms(entity);
         return all.isEmpty() ? ItemStack.EMPTY : all.get(0);
     }
 
+    /** Curios 栏中全部抢夺宝珠（槽位引用） */
     public static List<ItemStack> findEquippedCharms(LivingEntity entity) {
         List<ItemStack> result = new ArrayList<>();
         if (entity.level().isClientSide()) return result;
@@ -41,6 +47,7 @@ public class CharmStorage {
         return result;
     }
 
+    /** 写回被修改的饰品栈，触发 Curios 同步 */
     public static void commitEquipped(LivingEntity entity) {
         CuriosApi.getCuriosInventory(entity).ifPresent(handler -> {
             IItemHandlerModifiable slots = handler.getEquippedCurios();
@@ -52,6 +59,7 @@ public class CharmStorage {
         });
     }
 
+    /** 分配掉落物：同类同组件集中，否则进条目最少的宝珠 */
     public static void routeLoot(List<ItemStack> charms, ItemStack loot, HolderLookup.Provider registries) {
         if (charms.isEmpty() || loot.isEmpty()) return;
         ItemStack mergeTarget = null;
@@ -78,6 +86,7 @@ public class CharmStorage {
         return false;
     }
 
+    /** 记录一个掉落物堆叠（同类同组件合并，数量可超原版堆叠上限） */
     public static void addLoot(ItemStack charm, ItemStack loot, HolderLookup.Provider registries) {
         if (loot.isEmpty()) return;
         ListTag list = getStoredList(charm);
@@ -97,6 +106,7 @@ public class CharmStorage {
         clampSelect(charm);
     }
 
+    /** 取出当前选中条目至多 amount 件，返回实际堆叠 */
     public static ItemStack takeSelected(ItemStack charm, int amount, HolderLookup.Provider registries) {
         ListTag list = getStoredList(charm);
         int idx = getSelectedIndex(charm);
@@ -117,6 +127,7 @@ public class CharmStorage {
         return out;
     }
 
+    /** 选中条目循环移动 delta 位，返回新索引；无记录返回 -1 */
     public static int cycleSelect(ItemStack charm, int delta) {
         int size = getStoredList(charm).size();
         if (size == 0) {
@@ -159,10 +170,12 @@ public class CharmStorage {
         return root == null ? new ListTag() : root.getList(KEY_STORED, Tag.TAG_COMPOUND);
     }
 
+    /** 读取完整条目（含全部数据组件） */
     public static ItemStack readEntry(CompoundTag c, HolderLookup.Provider registries) {
         return ItemStack.parse(registries, c).orElse(ItemStack.EMPTY);
     }
 
+    /** 序列化为完整条目 */
     private static CompoundTag writeEntry(ItemStack stack, HolderLookup.Provider registries) {
         return (CompoundTag) stack.save(registries);
     }

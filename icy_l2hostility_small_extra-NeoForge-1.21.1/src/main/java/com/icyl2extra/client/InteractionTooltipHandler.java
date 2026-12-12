@@ -11,6 +11,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
+/**
+ * 给 L2Hostility 的净化瓶 / 恶意精华追加本模组功能的使用提示（跟随游戏语言）。
+ * 仅在对应交互开关开启时显示。
+ */
 @EventBusSubscriber(modid = IcyL2HostilitySmallExtra.MODID, value = Dist.CLIENT)
 public class InteractionTooltipHandler {
 

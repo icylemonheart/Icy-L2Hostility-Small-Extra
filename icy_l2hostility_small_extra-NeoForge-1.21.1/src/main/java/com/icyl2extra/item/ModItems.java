@@ -32,4 +32,8 @@ public class ModItems {
     public static final DeferredHolder<Item, FusionCharmItem> FUSION_CHARM =
             ITEMS.register("fusion_charm", () -> new FusionCharmItem(
                     new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+
+    public static final DeferredHolder<Item, HostilityConfigEditorItem> HOSTILITY_CONFIG_EDITOR =
+            ITEMS.register("hostility_config_editor", () -> new HostilityConfigEditorItem(
+                    new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(1)));
 }

@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import java.util.List;
 import java.util.Set;
 
+/** CurseOfPandora 联动 Mixin 插件：仅安装该 mod 时应用（配合 required:false 配置，缺 mod 不崩溃）。 */
 public class PandoraMixinPlugin implements IMixinConfigPlugin {
 
     @Override

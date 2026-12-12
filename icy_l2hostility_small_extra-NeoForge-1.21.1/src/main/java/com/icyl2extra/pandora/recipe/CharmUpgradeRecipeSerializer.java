@@ -9,6 +9,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
+/** 宝珠升级配方序列化器；JSON 字段：level、charm、materials[{ingredient, count}]。 */
 public class CharmUpgradeRecipeSerializer implements RecipeSerializer<CharmUpgradeRecipe> {
 
     public static final CharmUpgradeRecipeSerializer INSTANCE = new CharmUpgradeRecipeSerializer();

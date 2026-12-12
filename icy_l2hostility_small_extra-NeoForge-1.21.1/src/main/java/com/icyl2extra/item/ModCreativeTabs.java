@@ -23,6 +23,7 @@ public class ModCreativeTabs {
                         output.accept(ModItems.SPACE_LOCK.get());
                         output.accept(ModItems.NO_MORE_IMMORTAL.get());
                         output.accept(ModItems.FUSION_CHARM.get());
+                        output.accept(ModItems.HOSTILITY_CONFIG_EDITOR.get());
                     })
                     .build());
 }

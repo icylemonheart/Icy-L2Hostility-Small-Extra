@@ -12,6 +12,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
+/** 在宝珠物品名后追加等级后缀；经 attribute_charms 标签判定，未装潘多拉时标签为空、自然不生效。 */
 @EventBusSubscriber(modid = IcyL2HostilitySmallExtra.MODID)
 public final class CharmLevelTooltipHandler {
 

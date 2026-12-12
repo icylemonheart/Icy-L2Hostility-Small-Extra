@@ -19,6 +19,15 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
+/**
+ * 分裂抑制附魔的触发逻辑改为：
+ * 攻击造成伤害时，只要攻击者主手或副手的物品带有分裂抑制附魔，
+ * 就删除目标身上的 L2Hostility「分裂」词条（与原附魔 hitMob 行为一致）。
+ * 附着范围由数据包 tag（icy_l2hostility_small_extra:split_suppress_enchantable）控制，
+ * 远程武器、其他模组枪械等也能附上；本处理器保证它们在非近战伤害下同样生效。
+ * LOWEST 优先级：近战情况下原版 LHAttackListener 已处理主手武器，
+ * 此时目标已无分裂词条，天然避免重复删除与同步。
+ */
 @EventBusSubscriber(modid = IcyL2HostilitySmallExtra.MODID)
 public class SplitSuppressionHandler {
 
@@ -56,6 +65,7 @@ public class SplitSuppressionHandler {
         if (splitTrait == null) return;
         cap.removeTrait(splitTrait);
         cap.syncToClient(target);
+        // 与原版 RemoveTraitEnchantment 一致：阻止史莱姆自身的分裂
         if (target instanceof Slime slime) {
             slime.addTag("SuppressSplit");
         }

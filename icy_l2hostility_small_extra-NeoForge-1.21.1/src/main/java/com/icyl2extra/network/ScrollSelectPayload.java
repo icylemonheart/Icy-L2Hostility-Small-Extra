@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
+/** 滚轮切换宝珠当前选中条目，delta 为循环位移（通常 ±1） */
 public record ScrollSelectPayload(int delta) implements CustomPacketPayload {
 
     public static final Type<ScrollSelectPayload> TYPE = new Type<>(

@@ -2,16 +2,21 @@ package com.icyl2extra.pandora;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
+/** 潘多拉宝珠逐级强化配置（CurseOfPandora 联动）。 */
 public class PandoraCharmConfig {
 
     public static final ModConfigSpec SPEC;
 
+    /** II 级（NBT 等级 1）属性倍率 */
     public static final ModConfigSpec.DoubleValue TIER1_MULTIPLIER;
 
+    /** III 级（NBT 等级 2）属性倍率 */
     public static final ModConfigSpec.DoubleValue TIER2_MULTIPLIER;
 
+    /** 最高可强化等级（2 = 可到 III 级） */
     public static final ModConfigSpec.IntValue MAX_LEVEL;
 
+    /** 融合宝珠减伤软上限（0.99 = 最多减伤 99%，1 = 允许 100% 免伤） */
     public static final ModConfigSpec.DoubleValue DAMAGE_REDUCTION_CAP;
 
     static {

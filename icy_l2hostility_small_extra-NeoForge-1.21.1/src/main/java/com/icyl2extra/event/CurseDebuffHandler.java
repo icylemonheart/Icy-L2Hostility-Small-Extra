@@ -8,6 +8,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
+/**
+ * 不朽不再：佩戴者攻击的目标获得莱特兰·恶意「诅咒」debuff（持续阻止回血）。
+ * 与 UndyingTraitMixin 双重保障不死词条怪物无法复活。
+ */
 @EventBusSubscriber(modid = IcyL2HostilitySmallExtra.MODID)
 public class CurseDebuffHandler {
 

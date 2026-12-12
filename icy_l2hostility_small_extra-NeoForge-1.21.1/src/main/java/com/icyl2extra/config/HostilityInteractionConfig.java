@@ -2,16 +2,27 @@ package com.icyl2extra.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
+/**
+ * 净化瓶 / 恶意精华 实体交互功能配置。
+ * Config for the Bottle of Sanity / Hostility Essence entity-interaction feature.
+ *
+ *   - 净化瓶 l2hostility:bottle_of_sanity 右键生物 → 等级置 0 并重新随机特性
+ *   - 恶意精华 l2hostility:hostility_essence 右键生物 → 增加恶意等级
+ */
 public class HostilityInteractionConfig {
 
     public static final ModConfigSpec SPEC;
 
+    /** 净化瓶交互开关 / Toggle for Bottle of Sanity interaction. */
     public static final ModConfigSpec.BooleanValue BOTTLE_OF_SANITY_ENABLED;
 
+    /** 恶意精华交互开关 / Toggle for Hostility Essence interaction. */
     public static final ModConfigSpec.BooleanValue HOSTILITY_ESSENCE_ENABLED;
 
+    /** 恶意精华每次右键提升的恶意等级数 / Hostility levels granted per Hostility Essence use. */
     public static final ModConfigSpec.IntValue ESSENCE_LEVEL_BONUS;
 
+    /** 抢夺宝珠收集开关（默认关闭）/ Toggle for recording trait drops into Looting Charms. */
     public static final ModConfigSpec.BooleanValue COLLECT_LOOT_INTO_CHARM;
 
     static {

@@ -8,6 +8,10 @@ import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.Tags;
 import top.theillusivec4.curios.api.CuriosApi;
 
+/**
+ * 穿透饰品判定（供标签层 Mixin 等多处共用，保证口径一致）：
+ * 凌于物理之上 → 物理伤害穿护甲/物理防御；魔于封印之下 → 魔法/元素伤害穿魔法防御。
+ */
 public class BypassAccessoryHandler {
 
     public static boolean wearsBeyondPhysics(DamageSource source) {

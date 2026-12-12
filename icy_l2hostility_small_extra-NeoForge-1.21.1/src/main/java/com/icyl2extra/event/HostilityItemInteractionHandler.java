@@ -14,6 +14,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
+/**
+ * 净化瓶 / 恶意精华 对生物的右键交互：
+ * 净化瓶 —— 等级置 0 并重新随机特性；恶意精华 —— 增加 essenceLevelBonus 级恶意。
+ */
 @EventBusSubscriber(modid = IcyL2HostilitySmallExtra.MODID)
 public class HostilityItemInteractionHandler {
 
@@ -57,6 +61,7 @@ public class HostilityItemInteractionHandler {
             stack.shrink(1);
         }
         player.swing(event.getHand());
+        // 取消 L2 默认交互，并返回成功以阻止副手再次触发
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
     }

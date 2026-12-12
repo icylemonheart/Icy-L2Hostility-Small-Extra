@@ -23,6 +23,10 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * TraitLootModifier.doApply 的收集逻辑（HEAD 快照 / RETURN diff）。
+ * 勿放 mixin 包内——Mixin 禁止注入代码直接引用同包普通类。
+ */
 public final class LootCollector {
 
     private LootCollector() {
@@ -30,6 +34,7 @@ public final class LootCollector {
 
     private static final ThreadLocal<List<ItemStack>> SNAPSHOT = new ThreadLocal<>();
 
+    /** 按注册名查尼德霍格之欲，避免直接引用 Registrate ItemEntry */
     private static Item nidhoggur;
 
     public static void snapshot(ObjectArrayList<ItemStack> generatedLoot) {
@@ -47,6 +52,7 @@ public final class LootCollector {
     private static void doCollect(LootContext context, List<ItemStack> before, ObjectArrayList<ItemStack> after) {
         if (!HostilityInteractionConfig.COLLECT_LOOT_INTO_CHARM.get()) return;
 
+        // 与执行前快照逐项抵消，剩余即本次新增奖励
         List<ItemStack> added = new ArrayList<>(after);
         for (ItemStack original : before) {
             Iterator<ItemStack> it = added.iterator();
@@ -81,6 +87,10 @@ public final class LootCollector {
         after.removeAll(added);
     }
 
+    /**
+     * 复刻 MobEvents.onMobDrop 的尼德霍格倍率：
+     * 1 + floor(系数×等级)，小数部分概率 +1；未佩戴为 1。
+     */
     @SuppressWarnings("unchecked")
     private static int nidhoggurMultiplier(LootContext context, Player player) {
         Item item = getNidhoggur();

@@ -9,6 +9,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
+/** 融合宝珠配方序列化器；JSON 字段：charm、charm_count、materials[{ingredient, count}]。 */
 public class FusionCharmRecipeSerializer implements RecipeSerializer<FusionCharmRecipe> {
 
     public static final FusionCharmRecipeSerializer INSTANCE = new FusionCharmRecipeSerializer();

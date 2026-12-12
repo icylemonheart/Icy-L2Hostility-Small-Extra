@@ -10,6 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
+/** 抢夺宝珠手持交互（右键取出 / Shift+右键切换） */
 public class CharmInteractions {
 
     public static ItemStack getHeldCharm(LivingEntity entity) {
@@ -20,6 +21,7 @@ public class CharmInteractions {
         return ItemStack.EMPTY;
     }
 
+    /** shift=切换选中；否则取出当前条目一叠（满则退回） */
     public static void perform(Player player, ItemStack charm, boolean shift) {
         if (player.level().isClientSide()) return;
         HolderLookup.Provider registries = player.level().registryAccess();
@@ -44,6 +46,7 @@ public class CharmInteractions {
             int want = selected.getMaxStackSize();
             ItemStack out = CharmStorage.takeSelected(charm, want, registries);
             int requested = out.getCount();
+            // add 部分插入，剩余退回宝珠
             player.getInventory().add(out);
             int remaining = out.getCount();
             if (remaining > 0) {
@@ -63,6 +66,7 @@ public class CharmInteractions {
         }
     }
 
+    /** actionbar 显示当前选中条目 */
     public static void announceSelect(Player player, ItemStack charm, HolderLookup.Provider registries) {
         ItemStack sel = CharmStorage.getSelected(charm, registries);
         if (sel.isEmpty()) return;

@@ -21,6 +21,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
+/** 宝珠升级配方：指定等级且未到上限的宝珠加精确数量材料 → 同 ID、等级 +1 的宝珠。 */
 public class CharmUpgradeRecipe implements CraftingRecipe {
 
     public record MaterialEntry(Ingredient ingredient, int count) {
@@ -37,6 +38,7 @@ public class CharmUpgradeRecipe implements CraftingRecipe {
                         MaterialEntry::new);
     }
 
+    /** 输入宝珠必须达到的等级（0=I→II，1=II→III） */
     private final int level;
     private final Ingredient charm;
     private final List<MaterialEntry> materials;

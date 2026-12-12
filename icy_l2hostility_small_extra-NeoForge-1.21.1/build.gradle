@@ -47,16 +47,19 @@ repositories {
 }
 
 dependencies {
+    // 前置模组均为编译期依赖，运行时由玩家自行安装
     compileOnly files("D:/MinecraftModding/curiosapi/curios-neoforge-${curios_version}.jar")
     compileOnly files("D:/MinecraftModding/莱特兰/[潘多拉之咒]curseofpandora-3.0.7.jar")
     compileOnly files("../icy_lib-NeoForge-1.21.1/build/libs/icy_lib-${icy_lib_version}.jar")
     compileOnly files("D:/MinecraftModding/莱特兰/l2hostility-${l2hostility_version}.jar")
-    compileOnly fileTree(dir: "D:/MinecraftModding/莱特兰/L2Hostility-1.21/L2Hostility-1.21/libs",
+    // MobTraitCap 的父类与能力注册体系位于 l2core/l2serial/l2library 等莱特兰系列 jar
+    compileOnly fileTree(dir: "D:/MinecraftModding/1.21.1德尔塔包各个内容模组的源码和jar文件/莱特兰/L2Hostility-1.21/L2Hostility-1.21/libs",
             include: ['*.jar'], exclude: ['*-sources.jar'])
 
     annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
 }
 
+// NeoForge 1.21.1 运行时为 Mojang 映射，Mixin AP 不重映射 refmap
 tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += [
         "-AoutrefmapFile=${layout.buildDirectory.file("tmp/compileJava/${mod_id}.refmap.json").get().asFile.absolutePath}".toString(),

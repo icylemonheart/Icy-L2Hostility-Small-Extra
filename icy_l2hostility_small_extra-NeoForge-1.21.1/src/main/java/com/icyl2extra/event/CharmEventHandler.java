@@ -8,6 +8,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
+/** 抢夺宝珠的右键交互（逻辑在服务端执行；tooltip 见客户端类） */
 @EventBusSubscriber(modid = IcyL2HostilitySmallExtra.MODID)
 public class CharmEventHandler {
 
