@@ -10,6 +10,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/**
+ * 抢夺宝珠收集：词条奖励修饰器（各词条的额外掉落）。
+ */
 @Mixin(value = TraitLootModifier.class, remap = false)
 public abstract class TraitLootModifierMixin {
 

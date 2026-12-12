@@ -69,6 +69,7 @@ repositories {
     maven {
         url "https://maven.theillusivec4.top/"
     }
+    // 本地 mods jar（复用 icy_modspack_core/libs 下的莱特兰系列 jar，仅编译期）
     flatDir {
         dirs '../icy_modspack_core/libs'
     }
@@ -77,17 +78,23 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
+    // icy_lib 前置库（引用同目录下已构建的 jar；运行时需将 icy_lib 放入 mods 文件夹）
     implementation files('../icy_lib/build/libs/icy_lib-' + icy_lib_version + '.jar')
 
+    // Curios API 饰品栏位前置
     implementation fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}")
 
+    // 莱特兰恶意 + 莱特兰库（净化瓶/恶意精华直接调用 MobTraitCap API；运行时由玩家安装 L2Hostility）
     implementation fg.deobf("blank:l2hostility:2.5.19")
     implementation fg.deobf("blank:l2library:2.5.3")
 
+    // l2complements：LootingCharm 父类链需要（仅编译期，不 deobf 以免 Registrate 签名丢失）
     compileOnly files('../icy_modspack_core/libs/l2complements-2.6.1.jar')
 
+    // CurseOfPandora 联动：宝珠逐级强化 Mixin 目标（仅编译期；运行时由玩家安装潘多拉）
     compileOnly files('../icy_modspack_core/libs/curseofpandora-2.4.26.jar')
 
+    // Mixin 注解处理器（伤害源标签穿透 Mixin）
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 

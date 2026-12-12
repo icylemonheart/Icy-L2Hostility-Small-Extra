@@ -14,6 +14,12 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
+/**
+ * 分裂抑制附魔的触发逻辑改为：
+ * 攻击造成伤害时，只要攻击者主手或副手的物品带有分裂抑制附魔，
+ * 就删除目标身上的 L2Hostility「分裂」词条（与原附魔 hitMob 行为一致）。
+ * LOWEST 优先级：近战情况下原版 LHAttackListener 已处理主手武器，
+ */
 @Mod.EventBusSubscriber(modid = IcyL2HostilitySmallExtra.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class SplitSuppressionHandler {
 
@@ -48,6 +54,7 @@ public class SplitSuppressionHandler {
         if (splitTrait == null) return;
         cap.removeTrait(splitTrait);
         cap.syncToClient(target);
+        // 与原版 RemoveTraitEnchantment 一致：阻止史莱姆自身的分裂
         if (target instanceof Slime slime) {
             slime.addTag("SuppressSplit");
         }

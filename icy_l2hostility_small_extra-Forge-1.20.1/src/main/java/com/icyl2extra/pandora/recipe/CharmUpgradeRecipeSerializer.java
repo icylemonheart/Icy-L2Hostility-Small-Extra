@@ -11,6 +11,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import java.util.ArrayList;
 import java.util.List;
 
+/** 宝珠升级配方序列化器；JSON 字段：level、charm、materials[{ingredient, count}]。 */
 public class CharmUpgradeRecipeSerializer implements RecipeSerializer<CharmUpgradeRecipe> {
 
     @Override

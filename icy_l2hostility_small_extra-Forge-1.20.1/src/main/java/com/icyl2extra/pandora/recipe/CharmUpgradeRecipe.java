@@ -16,11 +16,13 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
+/** 宝珠升级配方：指定等级且未到上限的宝珠加材料 → 同 ID、等级 +1 的宝珠（继承无序合成以便 JEI/配方书显示）。 */
 public class CharmUpgradeRecipe extends ShapelessRecipe {
 
     public record MaterialEntry(Ingredient ingredient, int count) {
     }
 
+    /** 输入宝珠必须达到的 NBT 等级（0=I→II，1=II→III） */
     final int level;
     final Ingredient charm;
     final List<MaterialEntry> materials;

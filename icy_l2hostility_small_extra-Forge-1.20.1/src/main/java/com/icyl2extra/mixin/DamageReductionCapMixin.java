@@ -13,6 +13,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import net.minecraftforge.registries.ForgeRegistries;
 
+/** 融合宝珠减伤软上限：将 l2damagetracker:damage_reduction 最终值钳制到不低于 1-配置上限。 */
+// 对该属性所有来源全局生效（含怪物词条）；上限设为 1 时不钳制，即允许 100% 免伤
 @Mixin(AttributeInstance.class)
 public class DamageReductionCapMixin {
 

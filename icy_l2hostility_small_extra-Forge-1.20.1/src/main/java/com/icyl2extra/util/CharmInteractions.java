@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
+/** 抢夺宝珠手持交互（右键取出 / Shift+右键切换） */
 public class CharmInteractions {
 
     public static ItemStack getHeldCharm(LivingEntity entity) {
@@ -18,6 +19,7 @@ public class CharmInteractions {
         return ItemStack.EMPTY;
     }
 
+    /** shift=切换选中；否则取出当前条目一叠（满则退回） */
     public static void perform(net.minecraft.world.entity.player.Player player, ItemStack charm, boolean shift) {
         if (player.level().isClientSide()) return;
         if (shift) {
@@ -41,6 +43,7 @@ public class CharmInteractions {
             int want = selected.getMaxStackSize();
             ItemStack out = CharmStorage.takeSelected(charm, want);
             int requested = out.getCount();
+            // add 部分插入，剩余退回宝珠
             player.getInventory().add(out);
             int remaining = out.getCount();
             if (remaining > 0) {

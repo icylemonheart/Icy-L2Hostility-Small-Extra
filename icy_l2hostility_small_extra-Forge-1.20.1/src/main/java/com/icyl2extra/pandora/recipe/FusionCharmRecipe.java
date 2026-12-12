@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 import java.util.ArrayList;
 import java.util.List;
 
+/** 融合宝珠配方（数据驱动）：charm_count 个宝珠加材料 → 继承全部属性的融合宝珠（继承无序合成以便 JEI/配方书显示）。 */
 public class FusionCharmRecipe extends ShapelessRecipe {
 
     final Ingredient charm;

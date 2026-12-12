@@ -2,6 +2,7 @@ package com.icyl2extra.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
+/** 净化瓶 / 恶意精华实体交互功能配置。 */
 public class HostilityInteractionConfig {
 
     public static final ForgeConfigSpec SPEC;

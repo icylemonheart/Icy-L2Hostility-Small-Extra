@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+/** 不朽不再：击杀者佩戴饰品时 HEAD 取消 UndyingTrait.onDeath，使怪物正常死亡。 */
 @Mixin(value = UndyingTrait.class, remap = false)
 public abstract class UndyingTraitMixin {
 

@@ -24,9 +24,11 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+/** 客户端：手持宝珠按住 Shift 时滚轮切换条目 + 屏幕中央显示当前选中 */
 @Mod.EventBusSubscriber(modid = IcyL2HostilitySmallExtra.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class CharmClientEvents {
 
+    /** 切换后即使松开 Shift，列表仍持续显示的 tick 数 */
     private static final int DISPLAY_TICKS = 60;
     private static long showUntilTick = -1;
 
@@ -50,6 +52,7 @@ public class CharmClientEvents {
         event.setCanceled(true);
     }
 
+    /** Shift+右键客户端预测切换（权威在服务端） */
     @SubscribeEvent
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
         predictShiftSwitch(event.getEntity());
@@ -118,6 +121,7 @@ public class CharmClientEvents {
         }
     }
 
+    /** 宝珠 tooltip：Shift 展开时按物品名聚合，同名不同 NBT 合并一行 */
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
@@ -178,6 +182,7 @@ public class CharmClientEvents {
                 .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
     }
 
+    /** tooltip 聚合组：同名条目合并数量，variants 记录实际含几种 NBT */
     private static final class Group {
         final Component hoverName;
         int count;

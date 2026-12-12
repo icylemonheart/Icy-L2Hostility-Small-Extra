@@ -29,7 +29,13 @@ public class ModItems {
             ITEMS.register("no_more_immortal", () -> new NoMoreImmortalItem(
                     new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
 
+    /** 融合宝珠：继承 4 个潘多拉宝珠的全部属性 */
     public static final RegistryObject<FusionCharmItem> FUSION_CHARM =
             ITEMS.register("fusion_charm", () -> new FusionCharmItem(
                     new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+
+    /** 恶意配置编辑器：右键打开游戏内可视化数据包编辑器 */
+    public static final RegistryObject<HostilityConfigEditorItem> HOSTILITY_CONFIG_EDITOR =
+            ITEMS.register("hostility_config_editor", () -> new HostilityConfigEditorItem(
+                    new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(1)));
 }

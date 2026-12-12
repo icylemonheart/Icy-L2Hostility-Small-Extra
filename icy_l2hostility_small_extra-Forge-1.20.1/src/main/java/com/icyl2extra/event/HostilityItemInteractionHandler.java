@@ -13,6 +13,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
+/** 净化瓶 / 恶意精华对生物的右键交互：净化瓶清零并重置特性，恶意精华增加配置级数恶意。 */
 @Mod.EventBusSubscriber(modid = IcyL2HostilitySmallExtra.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class HostilityItemInteractionHandler {
 
@@ -56,6 +57,7 @@ public class HostilityItemInteractionHandler {
             stack.shrink(1);
         }
         player.swing(event.getHand());
+        // 取消 L2 默认交互，并返回成功以阻止副手再次触发
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
     }

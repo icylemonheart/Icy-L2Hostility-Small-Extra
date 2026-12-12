@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+/** 空间封锁：攻击者佩戴饰品时 HEAD 取消 EnderTrait.onAttackedByOthers（闪避传送与弹射物免疫）。 */
 @Mixin(value = EnderTrait.class, remap = false)
 public abstract class EnderTraitMixin {
 

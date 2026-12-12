@@ -17,5 +17,10 @@ public class NetworkHandler {
         int id = 0;
         CHANNEL.registerMessage(id++, ScrollSelectPacket.class,
                 ScrollSelectPacket::encode, ScrollSelectPacket::decode, ScrollSelectPacket::handle);
+        CHANNEL.registerMessage(id++, TraitWandScrollPacket.class,
+                TraitWandScrollPacket::encode, TraitWandScrollPacket::decode, TraitWandScrollPacket::handle);
+        CHANNEL.registerMessage(id++, ApplyHostilityConfigPacket.class,
+                ApplyHostilityConfigPacket::encode, ApplyHostilityConfigPacket::decode,
+                ApplyHostilityConfigPacket::handle);
     }
 }

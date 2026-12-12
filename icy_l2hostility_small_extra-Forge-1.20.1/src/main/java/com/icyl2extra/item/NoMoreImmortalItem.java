@@ -9,6 +9,7 @@ import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 import java.util.List;
 
+/** 不朽不再：佩戴后击杀的不死词条怪物不再复活（反制 L2Hostility 不死词条）。 */
 public class NoMoreImmortalItem extends BypassCurioItem {
 
     private static final String KEY = "item.icy_l2hostility_small_extra.no_more_immortal";

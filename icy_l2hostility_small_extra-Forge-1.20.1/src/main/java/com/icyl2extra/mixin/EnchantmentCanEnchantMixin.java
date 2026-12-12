@@ -10,6 +10,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/**
+ * 分裂抑制：放开附魔附着限制。
+ * 原附魔类别为 WEAPON（仅剑/斧），扩展到其他模组的武器（枪械/远程武器等），
+ * 但仅限武器类物品（方块等无关物品仍返回 false，保持原版判定）。
+ */
 @Mixin(Enchantment.class)
 public abstract class EnchantmentCanEnchantMixin {
 

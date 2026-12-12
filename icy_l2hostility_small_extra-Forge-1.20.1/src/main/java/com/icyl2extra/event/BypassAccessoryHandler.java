@@ -12,8 +12,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import top.theillusivec4.curios.api.CuriosApi;
 
+/** 穿透饰品判定（供标签层 Mixin 共用，统一口径）：凌于物理之上穿物理防御，魔于封印之下穿魔法防御。 */
 public class BypassAccessoryHandler {
 
+    /** forge:is_magic 标签（铁魔法各学派伤害均在此标签内） */
     private static final TagKey<DamageType> FORGE_IS_MAGIC =
             TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("forge", "is_magic"));
 

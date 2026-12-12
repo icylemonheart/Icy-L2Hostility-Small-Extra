@@ -14,6 +14,8 @@ import top.theillusivec4.curios.api.CuriosApi;
 import java.util.ArrayList;
 import java.util.List;
 
+/** 抢夺宝珠记录的 NBT 读写：Stored(ListTag) + Select(int)。 */
+// 条目数量用自定义 int（Num）：ItemStack 的 Count 是 byte，>127 溢出成空气
 public class CharmStorage {
 
     public static final String KEY_STORED = "Stored";
@@ -25,6 +27,7 @@ public class CharmStorage {
         return all.isEmpty() ? ItemStack.EMPTY : all.get(0);
     }
 
+    /** Curios 栏中全部抢夺宝珠；返回槽位引用，直接改 NBT 即生效 */
     public static List<ItemStack> findEquippedCharms(LivingEntity entity) {
         List<ItemStack> result = new ArrayList<>();
         if (entity.level().isClientSide()) return result;
@@ -41,6 +44,7 @@ public class CharmStorage {
         return result;
     }
 
+    /** 分配掉落物：同类同 NBT 集中，否则进条目最少的宝珠 */
     public static void routeLoot(List<ItemStack> charms, ItemStack loot) {
         if (charms.isEmpty() || loot.isEmpty()) return;
         ItemStack mergeTarget = null;
@@ -67,6 +71,7 @@ public class CharmStorage {
         return false;
     }
 
+    /** 记录一个掉落物堆叠（同类同 NBT 合并，数量可超原版堆叠上限） */
     public static void addLoot(ItemStack charm, ItemStack loot) {
         if (loot.isEmpty()) return;
         CompoundTag root = charm.getOrCreateTag();
@@ -107,6 +112,7 @@ public class CharmStorage {
         return out;
     }
 
+    /** 无记录时返回 -1 */
     public static int cycleSelect(ItemStack charm, int delta) {
         int size = getStoredList(charm).size();
         if (size == 0) {
@@ -149,6 +155,7 @@ public class CharmStorage {
         if (tag == null) return new ListTag();
         ListTag list = tag.getList(KEY_STORED, Tag.TAG_COMPOUND);
 
+        // 惰性迁移旧 byte-Count 格式：溢出成 0 的幽灵条目删除，其余转 int 格式
         boolean dirty = false;
         for (int i = list.size() - 1; i >= 0; i--) {
             CompoundTag c = list.getCompound(i);
@@ -165,6 +172,7 @@ public class CharmStorage {
         return list;
     }
 
+    /** 读取条目（新 int 格式；兼容旧 byte 格式） */
     public static ItemStack readEntry(CompoundTag c) {
         if (c.contains(KEY_NUM)) {
             Item item = BuiltInRegistries.ITEM.get(
@@ -178,6 +186,7 @@ public class CharmStorage {
         return ItemStack.of(c);
     }
 
+    /** 写入条目：数量用 int，规避 byte Count 溢出 */
     private static CompoundTag writeEntry(ItemStack stack) {
         CompoundTag c = new CompoundTag();
         c.putString("id", BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());

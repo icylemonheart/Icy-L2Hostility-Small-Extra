@@ -10,6 +10,7 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
+/** 滚轮切换宝珠当前选中条目，delta 为循环位移（通常 ±1） */
 public class ScrollSelectPacket {
 
     private final int delta;

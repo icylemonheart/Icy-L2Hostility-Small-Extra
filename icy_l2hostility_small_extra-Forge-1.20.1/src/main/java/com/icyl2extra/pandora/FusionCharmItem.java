@@ -32,10 +32,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/** 融合宝珠：NBT 存储合成所用宝珠，佩戴时继承其全部属性（修饰符 UUID 按序重新派生以免冲突）。 */
 public class FusionCharmItem extends Item implements ICurioItem {
 
     public static final String TAG_CHARMS = "FusionCharms";
 
+    /** l2damagetracker 属性标签：按资源路径判定，不硬引用其类 */
     private static final TagKey<Attribute> PERCENTAGE_ATTR = TagKey.create(
             Registries.ATTRIBUTE, new ResourceLocation("l2damagetracker", "percentage"));
     private static final TagKey<Attribute> NEGATIVE_ATTR = TagKey.create(
@@ -45,6 +47,7 @@ public class FusionCharmItem extends Item implements ICurioItem {
         super(properties);
     }
 
+    /** charms 允许重复 */
     public static ItemStack create(List<ItemStack> charms) {
         ItemStack stack = new ItemStack(ModItems.FUSION_CHARM.get());
         ListTag list = new ListTag();
@@ -81,6 +84,7 @@ public class FusionCharmItem extends Item implements ICurioItem {
                 Multimap<Attribute, AttributeModifier> sub = curio.getAttributeModifiers(slotContext, uuid);
                 for (Map.Entry<Attribute, AttributeModifier> entry : sub.entries()) {
                     AttributeModifier modifier = entry.getValue();
+                    // 重新派生 UUID，避免多个宝珠使用同一槽位 UUID 互相覆盖
                     UUID newId = UUID.nameUUIDFromBytes((uuid.toString() + "|fusion|" + index + "|"
                             + entry.getKey().getDescriptionId()).getBytes(StandardCharsets.UTF_8));
                     result.put(entry.getKey(), new AttributeModifier(
@@ -130,6 +134,7 @@ public class FusionCharmItem extends Item implements ICurioItem {
         return ForgeRegistries.ATTRIBUTES.getHolder(attr).map(holder -> holder.is(tag)).orElse(false);
     }
 
+    /** 复刻 l2damagetracker 的属性行格式，使显示与原宝珠 tooltip 一致。 */
     private static Component formatModifier(Attribute attr, AttributeModifier modifier) {
         double amount = modifier.getAmount();
         boolean percentage = isInAttrTag(attr, PERCENTAGE_ATTR);

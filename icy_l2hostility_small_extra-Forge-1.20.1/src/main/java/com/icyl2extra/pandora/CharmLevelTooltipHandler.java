@@ -12,6 +12,7 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+/** 在宝珠物品名后追加等级后缀；经 attribute_charms 标签判定，未装潘多拉时标签为空、自然不生效。 */
 @Mod.EventBusSubscriber(modid = IcyL2HostilitySmallExtra.MODID)
 public final class CharmLevelTooltipHandler {
 

@@ -9,6 +9,7 @@ import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 import java.util.List;
 
+/** 空间封锁：佩戴后，半径内怪物无法传送（反制 L2Hostility 传送词条）。 */
 public class SpaceLockItem extends BypassCurioItem {
 
     private static final String KEY = "item.icy_l2hostility_small_extra.space_lock";

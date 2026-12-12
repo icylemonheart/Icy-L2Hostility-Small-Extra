@@ -2,6 +2,7 @@ package com.icyl2extra;
 
 import com.icyl2extra.config.HostilityInteractionConfig;
 import com.icyl2extra.event.BypassAccessoryHandler;
+import com.icyl2extra.hostility.HostilityOverrides;
 import com.icyl2extra.item.ModCreativeTabs;
 import com.icyl2extra.item.ModItems;
 import com.icyl2extra.network.NetworkHandler;
@@ -14,6 +15,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
+/** Icy L2Hostility Small Extra —— L2Hostility 小型扩展饰品模组。 */
 @Mod(IcyL2HostilitySmallExtra.MODID)
 public class IcyL2HostilitySmallExtra {
 
@@ -28,6 +30,10 @@ public class IcyL2HostilitySmallExtra {
         ModRecipes.RECIPE_SERIALIZERS.register(bus);
 
         NetworkHandler.register();
+
+        bus.addListener(HostilityOverrides::onAddPackFinders);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(HostilityOverrides::onServerStarted);
+        HostilityOverrides.init();
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON,
                 HostilityInteractionConfig.SPEC,

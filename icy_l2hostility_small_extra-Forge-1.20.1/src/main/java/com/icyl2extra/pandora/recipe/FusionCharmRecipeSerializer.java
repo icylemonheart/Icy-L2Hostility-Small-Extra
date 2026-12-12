@@ -11,6 +11,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import java.util.ArrayList;
 import java.util.List;
 
+/** 融合宝珠配方序列化器；JSON 字段：charm、charm_count、materials[{ingredient, count}]。 */
 public class FusionCharmRecipeSerializer implements RecipeSerializer<FusionCharmRecipe> {
 
     @Override

@@ -10,6 +10,7 @@ import top.theillusivec4.curios.api.type.capability.ICurio;
 
 import javax.annotation.Nullable;
 
+/** 穿透类饰品的共用基类：提供 ICurio 能力与常驻附魔光效。 */
 public abstract class BypassCurioItem extends Item {
 
     public BypassCurioItem(Properties properties) {
